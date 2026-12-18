@@ -1,0 +1,9 @@
+rules_version = '2';
+// Uploads go through the API. Product photos still load, through the link saved with each one.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
